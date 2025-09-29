@@ -1,0 +1,35 @@
+<div class="container py-4">
+    <h2 class="mb-3">Liste des événements</h2>
+
+    <!-- Recherche -->
+    <input type="text" class="form-control mb-4"
+          [placeholder]="rechercher"
+          [(ngModel)]="searchText">
+
+    <div class="row g-3">
+        <div class="col-md-4" *ngFor="let e of filteredEvents" >
+            <div class="card h-100 shadow-sm">
+                <img [src]="e.imageUrl"
+                     class="card-img-top img-fluid"
+                     style="height: 200px; object-fit: cover;">
+
+                <div class="card-body">
+                    <h5 class="card-title">{{e.titre }}</h5>
+                    <p class="text-muted">{{e.lieu}} • {{ e.date | date:'mediumDate' }}</p>
+                    <p>{{e.description}}</p>
+                    <p class="fw-bold">{{e.prix}}.000{{"TND"}}</p>
+                    <p>Places disponibles :{{e.nbplaces}}</p>
+
+                    <!-- Bouton Like -->
+                    <button class="btn btn-sm btn-primary" 
+                    (click)="likeEvent(e)"
+                    [disabled]="isExpired(e.date)">
+                        👍 Like
+                    </button>
+                    <span class="ms-2">{{e.nbrLike}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
